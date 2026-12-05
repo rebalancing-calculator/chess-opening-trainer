@@ -1,9 +1,6 @@
-// Temporary recovery worker. Keeps FSRS and IndexedDB data intact.
-self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
-self.addEventListener('activate', event => event.waitUntil((async () => {
-  for (const name of await caches.keys()) {
-    if (name.startsWith('opening-trainer-')) await caches.delete(name);
-  }
+self.addEventListener('install', e => e.waitUntil(self.skipWaiting()));
+self.addEventListener('activate', e => e.waitUntil((async () => {
+  for (const k of await caches.keys()) if (k.startsWith('opening-trainer-')) await caches.delete(k);
   await self.clients.claim();
 })()));
-// No fetch handler: all requests go directly to the network.
+// No fetch interception: temporary online-only repair.

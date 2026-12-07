@@ -1,4 +1,4 @@
-const CACHE="opening-trainer-v09-b80d37fbc4fb8da06cf9", FILES=["assets/index-BRouNhRl.js","assets/index-Tp2FER5b.css","icon-192.png","icon-512.png","index.html","manifest.webmanifest","refresh-app.html"];
+const CACHE="opening-trainer-v09-eb2ff6c3fc1df1410dd8", FILES=["assets/index-CNvaY-dW.js","assets/index-Cx1kKI62.css","icon-192.png","icon-512.png","index.html","manifest.webmanifest","refresh-app.html"];
 const scope = new URL(self.registration.scope);
 const urlFor = p => new URL(p, scope).href;
 const urls = new Set(FILES.map(urlFor));

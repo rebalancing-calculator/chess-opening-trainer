@@ -25,15 +25,18 @@ def monitor(pack_path, username, runner=run_private):
     pack=load_pack(pack_path)
     with tempfile.TemporaryDirectory(prefix='chess-private-') as directory:
         work=Path(directory)
-        for name in ('personal-game-study-v022.py','rating-gate-v023.py'):
+        for name in ('personal-game-study-v022.py','rating-gate-v030.py'):
             shutil.copyfile(HERE/name,work/name)
         p=work/'utility-v020-pack.json'; p.write_text(json.dumps(pack),encoding='utf-8')
         runner(work/'personal-game-study-v022.py','--username',username,'--pack',p)
         r=work/'personal-game-report-v022.json'
         report=json.loads(r.read_text(encoding='utf-8'))
         if report.get('complete') is not True or report.get('username') != username.lower() or report.get('time_control')!='600+0': raise ValueError('Invalid game report')
-        gate=json.loads(runner(work/'rating-gate-v023.py','--report',r,'--pack',p))
-        return classify(gate)
+        gate=json.loads(runner(work/'rating-gate-v030.py','--report',r,'--pack',p))
+        status=classify(gate)
+        if gate.get('rapid_shadow_band') is not None and gate['rapid_shadow_band'] != gate['target_band']:
+            print('Rapid shadow disagrees with existing gate; no automatic change from shadow.')
+        return status
 
 def main():
     parser=argparse.ArgumentParser(); parser.add_argument('--pack',type=Path,default=HERE.parent/'repertoires'/'0.json.gz'); parser.add_argument('--check-pack',action='store_true'); args=parser.parse_args()
